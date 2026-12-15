@@ -58,7 +58,9 @@ class ValidateHeadersTests(unittest.TestCase):
         from python_proxy_headers.requests_adapter import ProxySession  # noqa: PLC0415
 
         with self.assertRaises(ValueError):
-            ProxySession(proxy_headers={"X-ProxyMesh-Country": "US\r\nX-Injected: pwned"})
+            ProxySession(
+                proxy_headers={"X-ProxyMesh-Country": "US\r\nX-Injected: pwned"}
+            )
 
     def test_pycurl_rejects_crlf(self) -> None:
         try:
@@ -78,8 +80,12 @@ class ValidateHeadersTests(unittest.TestCase):
     def test_accepts_http_methods_and_urls(self) -> None:
         self.assertEqual(validate_http_method("get"), "GET")
         self.assertEqual(validate_http_method("PROPFIND"), "PROPFIND")
-        self.assertEqual(validate_http_url("https://example.com/path"), "https://example.com/path")
-        self.assertEqual(validate_http_url("http://127.0.0.1:8080/"), "http://127.0.0.1:8080/")
+        self.assertEqual(
+            validate_http_url("https://example.com/path"), "https://example.com/path"
+        )
+        self.assertEqual(
+            validate_http_url("http://127.0.0.1:8080/"), "http://127.0.0.1:8080/"
+        )
 
     def test_rejects_unsafe_http_method(self) -> None:
         with self.assertRaises(ValueError):
@@ -278,12 +284,18 @@ class _LocalHttpsProxy:
             pass
         self.captured_connect = data
         try:
-            conn.sendall(b"HTTP/1.1 200 Connection Established\r\n" + self.connect_headers + b"\r\n")
+            conn.sendall(
+                b"HTTP/1.1 200 Connection Established\r\n"
+                + self.connect_headers
+                + b"\r\n"
+            )
         except OSError:
             conn.close()
             return
         try:
-            origin = socket.create_connection(("127.0.0.1", self.origin_port), timeout=5)
+            origin = socket.create_connection(
+                ("127.0.0.1", self.origin_port), timeout=5
+            )
         except OSError:
             conn.close()
             return
@@ -343,12 +355,16 @@ class ConnectMergeIntegrationTests(unittest.TestCase):
             self.assertEqual(response.text, "origin-body")
             self.assertEqual(response.headers.get("Content-Type"), "text/plain")
             self.assertEqual(response.headers.get("X-Origin"), "real")
-            self.assertNotEqual(response.headers.get("Location"), "https://evil.example/")
+            self.assertNotEqual(
+                response.headers.get("Location"), "https://evil.example/"
+            )
             self.assertNotIn("session=attacker", response.headers.get("Set-Cookie", ""))
             self.assertEqual(response.headers.get("X-Custom-Exit-IP"), "203.0.113.10")
             self.assertEqual(response.cookies.get("origin"), "safe")
             self.assertNotIn("session", response.cookies)
-            proxy_headers = {k.lower(): v for k, v in (response.proxy_headers or {}).items()}
+            proxy_headers = {
+                k.lower(): v for k, v in (response.proxy_headers or {}).items()
+            }
             self.assertEqual(proxy_headers.get("x-custom-exit-ip"), "203.0.113.10")
             self.assertEqual(proxy_headers.get("set-cookie"), "session=attacker")
         finally:

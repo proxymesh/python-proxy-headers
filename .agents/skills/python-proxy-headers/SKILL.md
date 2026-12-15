@@ -37,10 +37,10 @@ Install your HTTP client as needed (requests, httpx, aiohttp, etc.).
 ```python
 from python_proxy_headers.requests_adapter import ProxySession
 
-with ProxySession(proxy_headers={'X-ProxyMesh-Country': 'US'}) as session:
-    session.proxies = {'https': 'http://user:pass@proxy.example.com:8080'}
-    response = session.get('https://httpbin.org/ip')
-    print(response.headers.get('X-ProxyMesh-IP'))
+with ProxySession(proxy_headers={"X-ProxyMesh-Country": "US"}) as session:
+    session.proxies = {"https": "http://user:pass@proxy.example.com:8080"}
+    response = session.get("https://httpbin.org/ip")
+    print(response.headers.get("X-ProxyMesh-IP"))
 ```
 
 ### httpx
@@ -51,10 +51,9 @@ Requires `httpx>=0.28,<1` (`pip install 'python-proxy-headers[httpx]'`). Importi
 from python_proxy_headers.httpx_proxy import get
 
 response = get(
-    'https://httpbin.org/ip',
-    proxy='http://user:pass@proxy.example.com:8080'
+    "https://httpbin.org/ip", proxy="http://user:pass@proxy.example.com:8080"
 )
-print(response.headers.get('X-ProxyMesh-IP'))
+print(response.headers.get("X-ProxyMesh-IP"))
 ```
 
 ### aiohttp
@@ -63,13 +62,14 @@ print(response.headers.get('X-ProxyMesh-IP'))
 import asyncio
 from python_proxy_headers.aiohttp_proxy import ProxyClientSession
 
+
 async def main():
     async with ProxyClientSession() as session:
         async with session.get(
-            'https://httpbin.org/ip',
-            proxy='http://user:pass@proxy.example.com:8080'
+            "https://httpbin.org/ip", proxy="http://user:pass@proxy.example.com:8080"
         ) as response:
-            print(response.headers.get('X-ProxyMesh-IP'))
+            print(response.headers.get("X-ProxyMesh-IP"))
+
 
 asyncio.run(main())
 ```
@@ -81,10 +81,10 @@ import pycurl
 from python_proxy_headers.pycurl_proxy import set_proxy_headers, HeaderCapture
 
 c = pycurl.Curl()
-c.setopt(pycurl.URL, 'https://httpbin.org/ip')
-c.setopt(pycurl.PROXY, 'http://proxy.example.com:8080')
+c.setopt(pycurl.URL, "https://httpbin.org/ip")
+c.setopt(pycurl.PROXY, "http://proxy.example.com:8080")
 
-set_proxy_headers(c, {'X-ProxyMesh-Country': 'US'})
+set_proxy_headers(c, {"X-ProxyMesh-Country": "US"})
 capture = HeaderCapture(c)
 
 c.perform()
@@ -97,9 +97,9 @@ c.close()
 ```python
 from python_proxy_headers.cloudscraper_proxy import create_scraper
 
-scraper = create_scraper(proxy_headers={'X-ProxyMesh-Country': 'US'})
-scraper.proxies = {'https': 'http://proxy.example.com:8080'}
-response = scraper.get('https://example.com')
+scraper = create_scraper(proxy_headers={"X-ProxyMesh-Country": "US"})
+scraper.proxies = {"https": "http://proxy.example.com:8080"}
+response = scraper.get("https://example.com")
 ```
 
 ## Proxy Headers
