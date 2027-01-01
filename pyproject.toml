@@ -43,15 +43,16 @@ classifiers = [
   "Framework :: AsyncIO",
 ]
 
-# Lower bounds are the oldest minor whose private hooks still match the
-# adapters. CI installs the newest release inside each range. httpx 1.x is
-# excluded: 1.0.dev6 drops httpcore and proxy support (encode/httpx#947).
+# Lower bounds are the oldest version whose private hooks still match the
+# adapters and that `safety check` reports as free of known CVEs. CI installs
+# the newest release inside each range. httpx 1.x is excluded: 1.0.dev6 drops
+# httpcore and proxy support (encode/httpx#947).
 [project.optional-dependencies]
-urllib3 = ["urllib3>=2.2,<3"]
-requests = ["requests>=2.31,<3"]
+urllib3 = ["urllib3>=2.8,<3"]
+requests = ["requests>=2.33,<3"]
 httpx = ["httpx>=0.28,<1"]
-aiohttp = ["aiohttp>=3.10,<4"]
-pycurl = ["pycurl>=7.45,<8"]
+aiohttp = ["aiohttp>=3.14.4,<4"]
+pycurl = ["pycurl>=7.45.5,<8"]
 cloudscraper = ["cloudscraper>=1.2.71,<2"]
 autoscraper = ["autoscraper>=1.1.14,<2"]
 

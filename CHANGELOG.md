@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Raise optional extra lower bounds so installs cannot resolve client versions
+  with known CVEs: `urllib3>=2.8,<3`, `requests>=2.33,<3`,
+  `aiohttp>=3.14.4,<4`, `pycurl>=7.45.5,<8`. `httpx`, `cloudscraper`,
+  and `autoscraper` ranges are unchanged.
+
 ## 0.2.5 - 2026-11-16
 
 - Importing `python_proxy_headers.httpx_proxy` on httpx >= 1 raises `ImportError`. httpx 1.0 removed proxy support. The `[httpx]` extra is `httpx>=0.28,<1`.
